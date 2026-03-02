@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "Backend/app.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "Frontend/ui.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "Frontend/uj.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "Frontend/ux.css",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/chat",
+      "dest": "Backend/app.py"
+    },
+    {
+      "src": "/uj.js",
+      "dest": "Frontend/uj.js"
+    },
+    {
+      "src": "/ux.css",
+      "dest": "Frontend/ux.css"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "Frontend/ui.html"
+    }
+  ]
+}

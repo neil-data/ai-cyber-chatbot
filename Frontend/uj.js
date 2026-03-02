@@ -1,7 +1,9 @@
 // uj.js
 
 // The API_URL must match the port and route configured in your Flask backend (app.py)
-const API_URL = "http://127.0.0.1:5000/chat";
+const API_URL = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+  ? "http://127.0.0.1:5000/chat"
+  : "/chat";
 
 document.addEventListener('DOMContentLoaded', function() {
 
